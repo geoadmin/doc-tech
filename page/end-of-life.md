@@ -1,11 +1,24 @@
 ---
-previewTitle: 'Announcements with data release 2026-10-28'
+previewTitle: 'Breaking change: identify returns the most recent year of time-enabled layers by default'
 previewContent: 'Detail information and updates about upcoming changes'
 ---
 
 # End-of-Life
 
 Announcements of changes in our systems and in our provided data sets, latest first.
+
+## [2026-12-16] Breaking change: identify returns the most recent year of time-enabled layers by default
+
+With the release of February 10th 2027, the default behaviour of the [identify endpoint](/access-data/identify-features.md) changes for time-enabled layers, i.e. layers with data for several years, such as _ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill_ or _ch.astra.unfaelle-personenschaeden_alle_.
+
+- **Today:** a request without the `timeInstant` parameter returns the features of all years.
+- **From February 10th 2027:** a request without the `timeInstant` parameter returns only the features of the most recent year of each time-enabled layer (e.g. the municipal boundaries of the most recent year instead of all years since 1850).
+
+To keep receiving the features of all years, add `timeInstant=all` to your requests. Note that the value `all` is only accepted from the same release on; before that, it is rejected with an error. Requests with a year, e.g. `timeInstant=2020`, are not affected.
+
+Additionally, each feature of a time-enabled layer will contain a `timeInstant` field with the applied filter: the year (e.g. `"timeInstant": 2026`) or `"all"`.
+
+Requests to layers that are not time-enabled are not affected.
 
 ## [2026-10-28] Announcements with data release 2026-10-28
 
