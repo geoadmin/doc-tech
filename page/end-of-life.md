@@ -1,11 +1,39 @@
 ---
-previewTitle: 'Announcement concerning download of ch.bfe.ladestellen-elektromobilitaet'
-previewContent: 'Changes for download of ch.bfe.ladestellen-elektromobilitaet'
+previewTitle: 'Breaking change: identify returns the most recent year of time-enabled layers by default'
+previewContent: 'Detail information and updates about upcoming changes'
 ---
 
 # End-of-Life
 
 Announcements of changes in our systems and in our provided data sets, latest first.
+
+## [2026-12-16] Breaking change: identify returns the most recent year of time-enabled layers by default
+
+With the release of February 10th 2027, the default behaviour of the [identify endpoint](/access-data/identify-features.md) changes for time-enabled layers, i.e. layers with data for several years, such as _ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill_ or _ch.astra.unfaelle-personenschaeden_alle_.
+
+- **Today:** a request without the `timeInstant` parameter returns the features of all years.
+- **From February 10th 2027:** a request without the `timeInstant` parameter returns only the features of the most recent year of each time-enabled layer (e.g. the municipal boundaries of the most recent year instead of all years since 1850).
+
+For example, identifying the municipal boundaries at a point in Puidoux:
+
+```bash
+curl "https://api3.geo.admin.ch/rest/services/ech/MapServer/identify?geometryType=esriGeometryPoint&geometry=2548945.5,1147956&sr=2056&tolerance=0&layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&returnGeometry=false"
+```
+
+- **Today:** 177 features, one for each year from 1850 to 2026.
+- **From February 10th 2027:** 1 feature, the municipal boundary of the most recent year (2026).
+
+To keep receiving the features of all years, add `timeInstant=all` to your requests. The value `all` is already accepted today and returns the same result as leaving `timeInstant` out, so you can adapt your requests now, ahead of the change. Requests with a year, e.g. `timeInstant=2020`, are not affected.
+
+```bash
+curl "https://api3.geo.admin.ch/rest/services/ech/MapServer/identify?geometryType=esriGeometryPoint&geometry=2548945.5,1147956&sr=2056&tolerance=0&layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&returnGeometry=false&timeInstant=all"
+```
+
+Note that `timeInstant=all` can return large responses, especially with geometries (e.g. one municipal boundary polygon for every year since 1850 at a single point). Prefer the new default or a specific year where possible, and only use `all` if you need the whole time series.
+
+Additionally, each feature of a time-enabled layer will contain a `timeInstant` field with the applied filter: the year (e.g. `"timeInstant": 2026`) or `"all"`.
+
+Requests to layers that are not time-enabled are not affected.
 
 ## [2026-11-25] Announcement concerning download of ch.bfe.ladestellen-elektromobilitaet
 
