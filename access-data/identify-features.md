@@ -19,23 +19,23 @@ This endpoint only has query parameters that modify the behavior of the request,
 
 ### Query Parameters
 
-| **Parameter**                        | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **geometry (required)**              | The geometry to identify on. The geometry is specified by the geometry type. This parameter is specified as a separated list of coordinates. The simple syntax (comma-separated list of coordinates) and the complex one can be used. ([ESRI syntax for geometries](https://developers.arcgis.com/rest/services-reference/enterprise/geometry-objects/))                                                                                                                                  |
-| **geometryType (required)**          | The type of geometry to identify on. Supported values are: `esriGeometryPoint`, `esriGeometryPolyline`, `esriGeometryPolygon`, or `esriGeometryEnvelope`.                                                                                                                                                                                                                                                                                                                                 |
-| **layers (optional)**                | The layers to perform the identify operation on. By default, query all the layers in the GeoAdmin API. Notation: `all:"comma-separated list of technical layer names"`.                                                                                                                                                                                                                                                                                                                   |
-| **tolerance (required)**             | The tolerance in pixels around the specified geometry. This parameter is used to create a buffer around the geometry. Therefore, a tolerance of `0` deactivates the buffer creation.                                                                                                                                                                                                                                                                                                      |
-| **mapExtent (required/optional)**    | The extent of the map (minx, miny, maxx, maxy). Optional if `tolerance=0`. Defaults to `0,0,0,0`. The `mapExtent` and the `imageDisplay` parameters are used by the server to calculate the resolution or scale.                                                                                                                                                                                                                                                                          |
-| **imageDisplay (required/optional)** | The screen image display parameters (width, height, and dpi) of the map. The `mapExtent` and `imageDisplay` parameters are used by the server to calculate the distance on the map to search based on the tolerance in screen pixels. Optional if `tolerance=0`. Defaults to `0,0,0`. The combination of `mapExtent` and `imageDisplay` is used to compute a resolution or scale. Some layers have scale-dependent geometries.                                                            |
-| **returnGeometry (optional)**        | This parameter defines whether the geometry is returned or not. Defaults to `true`.                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **geometryFormat (optional)**        | Returned geometry format. Defaults to ESRI geometry format. Supported values are: `esrijson` or `geojson`.                                                                                                                                                                                                                                                                                                                                                                                |
-| **timeInstant (optional)**           | Year (`YYYY`) to filter time-enabled layers (e.g. `ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill` or `ch.astra.unfaelle-personenschaeden_alle`), so you don't receive the whole time series. Requires explicit layers in `layers` (e.g. `layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&timeInstant=2024`). For several layers, give one year for all or a comma-separated list with one value per layer. Layers that are not time-enabled ignore this parameter. |
-| **offset (optional)**                | Offset for the first record (if more than 50 records).                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **limit (optional)**                 | The maximum number of results to retrieve per request (default limit=50, max limit=200). For layers that have multiple underlying tables registered in the system, the actual number of features returned may exceed the specified limit. The limit and offset is applied per table, meaning the total result set can contain up to limit × number_of_tables features.                                                                                                                    |
-| **sr (optional)**                    | The spatial reference. Supported values: `21781` (LV03), `2056` (LV95), `4326` (WGS84), and `3857` (Web Pseudo-Mercator). Defaults to `21781`.                                                                                                                                                                                                                                                                                                                                            |
-| **lang (optional)**                  | The language. Supported values: `de`, `fr`, `it`, `rm`, `en`. Defaults to `de`.                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **layerDefs (optional)**             | Filter features with an expression. Syntax: `{ "<layerId>" : "<layerDef1>" }` where `<layerId>` must correspond to the layer specified in `layers`. See below for more details.                                                                                                                                                                                                                                                                                                           |
-| **callback (optional)**              | The name of the callback function.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Parameter**                        | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **geometry (required)**              | The geometry to identify on. The geometry is specified by the geometry type. This parameter is specified as a separated list of coordinates. The simple syntax (comma-separated list of coordinates) and the complex one can be used. ([ESRI syntax for geometries](https://developers.arcgis.com/rest/services-reference/enterprise/geometry-objects/))                                                                                                                                                                                                                                                                                                |
+| **geometryType (required)**          | The type of geometry to identify on. Supported values are: `esriGeometryPoint`, `esriGeometryPolyline`, `esriGeometryPolygon`, or `esriGeometryEnvelope`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **layers (optional)**                | The layers to perform the identify operation on. By default, query all the layers in the GeoAdmin API. Notation: `all:"comma-separated list of technical layer names"`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **tolerance (required)**             | The tolerance in pixels around the specified geometry. This parameter is used to create a buffer around the geometry. Therefore, a tolerance of `0` deactivates the buffer creation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **mapExtent (required/optional)**    | The extent of the map (minx, miny, maxx, maxy). Optional if `tolerance=0`. Defaults to `0,0,0,0`. The `mapExtent` and the `imageDisplay` parameters are used by the server to calculate the resolution or scale.                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **imageDisplay (required/optional)** | The screen image display parameters (width, height, and dpi) of the map. The `mapExtent` and `imageDisplay` parameters are used by the server to calculate the distance on the map to search based on the tolerance in screen pixels. Optional if `tolerance=0`. Defaults to `0,0,0`. The combination of `mapExtent` and `imageDisplay` is used to compute a resolution or scale. Some layers have scale-dependent geometries.                                                                                                                                                                                                                          |
+| **returnGeometry (optional)**        | This parameter defines whether the geometry is returned or not. Defaults to `true`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **geometryFormat (optional)**        | Returned geometry format. Defaults to ESRI geometry format. Supported values are: `esrijson` or `geojson`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **timeInstant (optional)**           | Year (`YYYY`) to filter time-enabled layers (e.g. `ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill` or `ch.astra.unfaelle-personenschaeden_alle`), or `all` to receive the whole time series. Defaults to the most recent year of each time-enabled layer. Requires explicit layers in `layers` (e.g. `layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&timeInstant=2024`). For several layers, give one value for all or a comma-separated list with one value per layer; an empty value uses the default for that layer. Layers that are not time-enabled ignore this parameter. See [Time-enabled layers](#time-enabled-layers). |
+| **offset (optional)**                | Offset for the first record (if more than 50 records).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **limit (optional)**                 | The maximum number of results to retrieve per request (default limit=50, max limit=200). For layers that have multiple underlying tables registered in the system, the actual number of features returned may exceed the specified limit. The limit and offset is applied per table, meaning the total result set can contain up to limit × number_of_tables features.                                                                                                                                                                                                                                                                                  |
+| **sr (optional)**                    | The spatial reference. Supported values: `21781` (LV03), `2056` (LV95), `4326` (WGS84), and `3857` (Web Pseudo-Mercator). Defaults to `21781`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **lang (optional)**                  | The language. Supported values: `de`, `fr`, `it`, `rm`, `en`. Defaults to `de`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **layerDefs (optional)**             | Filter features with an expression. Syntax: `{ "<layerId>" : "<layerDef1>" }` where `<layerId>` must correspond to the layer specified in `layers`. See below for more details.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **callback (optional)**              | The name of the callback function.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ### Tolerance, mapExtent and imageDisplay
 
@@ -47,6 +47,71 @@ The following table summarize the various combinations:
 | ------------- | ---------------------------------------- | ---------------------------------------- |
 | `tolerance=0` | No buffer & no scale                     | No buffer, but scale                     |
 | `tolerance>0` | Forbidden                                | Buffer & scale                           |
+
+### Time-enabled layers
+
+Time-enabled layers contain data for several years, for example the municipal boundaries since 1850 (`ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill`). The `timeInstant` parameter defines which years are returned:
+
+| **timeInstant**                        | **Returned features**                                       |
+| -------------------------------------- | ----------------------------------------------------------- |
+| Not set, or empty value for a layer    | Features of the most recent year of the layer (e.g. `2026`) |
+| Year (`YYYY`), e.g. `timeInstant=1850` | Features of this year                                       |
+| `all`                                  | Features of all years                                       |
+
+The available years of a layer are listed in its `timestamps` in the layers configuration: [https://api3.geo.admin.ch/rest/services/all/MapServer/layersConfig](https://api3.geo.admin.ch/rest/services/all/MapServer/layersConfig).
+
+Each feature of a time-enabled layer contains a `timeInstant` field with the filter that was applied: the year (e.g. `"timeInstant": 2026`), or `"all"` if the features of all years were requested. Features of layers that are not time-enabled don't have this field.
+
+::: tip
+`timeInstant=all` can return large responses, especially with geometries. For example, a single point returns one municipal boundary polygon for every year since 1850. Prefer the default (the most recent year) or a specific year where possible, and use `timeInstant=all` only if you need the whole time series.
+:::
+
+Identify the municipal boundaries of 1850 at a given point:
+
+<ExampleCodeBlock
+request='curl "https://api3.geo.admin.ch/rest/services/ech/MapServer/identify?"\
+"geometryType=esriGeometryPoint&"\
+"geometry=548945.5,147956&"\
+"imageDisplay=0,0,0&"\
+"mapExtent=0,0,0,0&"\
+"tolerance=0&"\
+"layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&"\
+"timeInstant=1850&"\
+"returnGeometry=false"'
+example='{
+  "results": [
+    {
+      "layerBodId": "ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill",
+      "layerName": "Municipal boundaries",
+      "featureId": "13096-1850",
+      "id": "13096-1850",
+      "attributes": {
+        "gemname": "Puidoux",
+        "gemflaeche": 2286.0973335532985,
+        "gde_hist_id": 13096,
+        "gde_nr": 5607,
+        "jahr": 1850,
+        "perimeter": 30580.136077557163,
+        "kanton": "VD",
+        "objektart": 11,
+        "is_current_jahr": false,
+        "objektart_lookup": "politische_gemeinde",
+        "link_de": "https://www.agvchapp.bfs.admin.ch/de/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
+        "link_fr": "https://www.agvchapp.bfs.admin.ch/fr/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
+        "link_it": "https://www.agvchapp.bfs.admin.ch/it/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
+        "label": "Puidoux"
+      },
+      "timeInstant": 1850
+    }
+  ]
+}'
+/>
+
+With `timeInstant=all`, the same request returns the municipal boundaries of all years (1850 to 2026), each with `"timeInstant": "all"`.
+
+::: tip
+Requesting all years can return large responses, especially with geometries. For example, a single point returns one municipal boundary polygon for every year since 1850. Request a specific year where possible (or, from February 10th 2027, rely on the default of the most recent year), and use `timeInstant=all` only if you need the whole time series.
+:::
 
 ### Filtering
 
@@ -498,26 +563,41 @@ example='{
     {
       "layerBodId": "ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill",
       "layerName": "Municipal boundaries",
-      "featureId": "13096-1850",
-      "id": "13096-1850",
+      "featureId": "5607",
+      "id": "5607",
       "attributes": {
         "gemname": "Puidoux",
-        "gemflaeche": 2286.0973335532985,
-        "gde_hist_id": 13096,
+        "gemflaeche": 3313.0,
+        "gde_hist_id": 14573,
         "gde_nr": 5607,
-        "jahr": 1850,
-        "perimeter": 30580.136077557163,
+        "jahr": 2026,
+        "perimeter": 39823.85797742475,
         "kanton": "VD",
-        "objektart": 11,
-        "is_current_jahr": false,
-        "objektart_lookup": "politische_gemeinde",
-        "link_de": "https://www.agvchapp.bfs.admin.ch/de/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
-        "link_fr": "https://www.agvchapp.bfs.admin.ch/fr/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
-        "link_it": "https://www.agvchapp.bfs.admin.ch/it/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
+        "objektart": 0,
+        "is_current_jahr": true,
+        "objektart_lookup": "gemeindegebiet",
+        "link_de": "https://www.agvchapp.bfs.admin.ch/de/communes/results?BfsNr=5607&EntriesFrom=01.09.2006&EntriesTo=01.01.2026&IncludeUnassignedEntities=True",
+        "link_fr": "https://www.agvchapp.bfs.admin.ch/fr/communes/results?BfsNr=5607&EntriesFrom=01.09.2006&EntriesTo=01.01.2026&IncludeUnassignedEntities=True",
+        "link_it": "https://www.agvchapp.bfs.admin.ch/it/communes/results?BfsNr=5607&EntriesFrom=01.09.2006&EntriesTo=01.01.2026&IncludeUnassignedEntities=True",
         "label": "Puidoux"
+      },
+      "timeInstant": 2026
+    },
+    {
+      "layerBodId": "ch.swisstopo-vd.ortschaftenverzeichnis_plz",
+      "layerName": "Official index of cities and towns",
+      "featureId": "786",
+      "id": "786",
+      "attributes": {
+        "plz": 1070,
+        "zusziff": "00",
+        "langtext": "Puidoux",
+        "status": "REAL",
+        "modified": "16.07.2026",
+        "bgdi_created": "01.12.2026",
+        "label": 1070
       }
     }
-    (...more features...)
   ]
 }'
 />
@@ -659,24 +739,25 @@ example='{
     {
       "layerBodId": "ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill",
       "layerName": "Municipal boundaries",
-      "featureId": "13096-1850",
-      "id": "13096-1850",
+      "featureId": "5607",
+      "id": "5607",
       "attributes": {
         "gemname": "Puidoux",
-        "gemflaeche": 2286.0973335532985,
-        "gde_hist_id": 13096,
+        "gemflaeche": 3313.0,
+        "gde_hist_id": 14573,
         "gde_nr": 5607,
-        "jahr": 1850,
-        "perimeter": 30580.136077557163,
+        "jahr": 2026,
+        "perimeter": 39823.85797742475,
         "kanton": "VD",
-        "objektart": 11,
-        "is_current_jahr": false,
-        "objektart_lookup": "politische_gemeinde",
-        "link_de": "https://www.agvchapp.bfs.admin.ch/de/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
-        "link_fr": "https://www.agvchapp.bfs.admin.ch/fr/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
-        "link_it": "https://www.agvchapp.bfs.admin.ch/it/communes/results?BfsNr=5607&EntriesFrom=12.09.1848&EntriesTo=31.08.2006&IncludeUnassignedEntities=True",
+        "objektart": 0,
+        "is_current_jahr": true,
+        "objektart_lookup": "gemeindegebiet",
+        "link_de": "https://www.agvchapp.bfs.admin.ch/de/communes/results?BfsNr=5607&EntriesFrom=01.09.2006&EntriesTo=01.01.2026&IncludeUnassignedEntities=True",
+        "link_fr": "https://www.agvchapp.bfs.admin.ch/fr/communes/results?BfsNr=5607&EntriesFrom=01.09.2006&EntriesTo=01.01.2026&IncludeUnassignedEntities=True",
+        "link_it": "https://www.agvchapp.bfs.admin.ch/it/communes/results?BfsNr=5607&EntriesFrom=01.09.2006&EntriesTo=01.01.2026&IncludeUnassignedEntities=True",
         "label": "Puidoux"
-      }
+      },
+      "timeInstant": 2026
     }
     (...more results...)
   ]
