@@ -10,7 +10,7 @@ Announcements of changes in our systems and in our provided data sets, latest fi
 ## [2026-10-28] Announcements with data release 2026-10-28
 
 - the layers _ch.swisstopo.swisseo_s2-sr_v100_, _ch.swisstopo.swisseo_vhi_v100_ and _ch.swisstopo.swisseo_vhi_v100_vegetation_ will be removed from chsdi and stac services by the end of 2026 and replaced by the following second generation layers from the swisseo-series: _ch.swisstopo.swisseo_s2-sr_v200_, _ch.swisstopo.swisseo_vhi_v200_ and _ch.swisstopo.swisseo_vhi_v200_vegetation_
-- the layer _ch.swisstopo.rapidmapping_ will be removed from service wms and data.geo.admin.ch in Q1 2027. It will be fully replaced by the stac data collection _ch.swisstopo.spezialbefliegungen_. For further information please consult [rapidmapping.admin.ch](https://www.swisstopo.admin.ch/en/service-rapid-mapping)
+- the layer _ch.swisstopo.rapidmapping_ will be removed from service wms and data.geo.admin.ch with the release of February 10th 2027. It will be fully replaced by the stac data collection _ch.swisstopo.spezialbefliegungen_. For further information please consult [rapidmapping.admin.ch](https://www.swisstopo.admin.ch/en/service-rapid-mapping)
 - the .gdb.zip (file-geodatabase) and .shp.zip (shapefile) assets of the collections _ch.astra.mountainbikeland_, _ch.astra.skatingland_, _ch.astra.veloland_ and _ch.astra.wanderland_ will be removed soon from service stac. Please use the new .gpkg (ogc geopackage) assets instead
 - the following layers have been removed from chsdi services as previously announced:
   - _ch.bfe.energiestaedte-2000watt-areale_
