@@ -10,7 +10,7 @@ covers XMin: 2'385'000 YMin: 974'000 XMax: 2'935'000 YMax: 1'404'000
 See [Height models](https://www.swisstopo.admin.ch/en/geodata/height/alti3d.html) for more details about data used by this service.
 :::
 
-## Resquest Details
+## Request Details
 
 To interact with the height service, you need to provide specific parameters in your request.
 This endpoint only has query parameters that modify the behavior of the request, some are required and some are optional.
