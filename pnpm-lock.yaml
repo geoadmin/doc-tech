@@ -205,7 +205,7 @@ importers:
         version: 4.6.1
       tsx:
         specifier: ^4.22.4
-        version: 4.23.15
+        version: 4.23.16
       vitepress:
         specifier: 1.6.4
         version: 1.6.4(@algolia/client-search@5.53.0)(@types/node@26.6.12)(postcss@8.5.16)(search-insights@2.17.3)
@@ -1894,8 +1894,8 @@ packages:
     resolution: {integrity: sha512-JfJeIHke7y2egdGGgRAvpCwYFUsHlM2gPcrVOxFkznt/4uzQ7HFmvE63iFHVLBJNDuyDOQgijDK/tXH/f6Msjg==}
     engines: {node: '>=6.10'}
 
-  tsx@4.23.15:
-    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -3825,7 +3825,7 @@ snapshots:
 
   ts-dedent@2.3.0: {}
 
-  tsx@4.23.15:
+  tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
