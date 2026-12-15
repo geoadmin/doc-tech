@@ -18,6 +18,7 @@ Announcements of changes in our systems and in our provided data sets, latest fi
 - as previously announced the layer _ch.swisstopo.geologie-spezialkarten_schweiz_vector.metadata_ will be removed from chsdi services with a release in 2027.
 - the following attributes of the layer _ch.bafu.typisierung-fliessgewaesser_ will be removed from chsdi services with the release of February 10th 2027: ibchqregim, ibch_corr, quali_d and quali_f.
 - the data collections _ch.swisstopo.landeskarte-farbe_winter_10_, _ch.swisstopo.landeskarte-farbe_winter_100_, _ch.swisstopo.landeskarte-farbe_winter_1000_, _ch.swisstopo.landeskarte-farbe_winter_200_, _ch.swisstopo.landeskarte-farbe_winter_25_, _ch.swisstopo.landeskarte-farbe_winter_50_ and _ch.swisstopo.landeskarte-farbe_winter_500_ will be removed from service stac during 2027. They will be replaced by new swiss map raster collections such as the initially available _ch.swisstopo.swiss-map-raster25_ as part of a step by step reorganization of the swiss map raster product series of swisstopo.
+- the monthly global radiation data from meteoswiss available as file download [here](https://data.geo.admin.ch/ch.meteoschweiz.globalstrahlung-monatlich/) will be removed with the release of February 10th 2027. Please use the corresponding data from the ogd collection [ch.meteoschweiz.ogd-satellite-derived-grid](https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-satellite-derived-grid)
 
 ## [2026-10-28] Announcements with data release 2026-10-28
 
