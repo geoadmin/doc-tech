@@ -20,6 +20,48 @@ Announcements of changes in our systems and in our provided data sets, latest fi
 - the data collections _ch.swisstopo.landeskarte-farbe_winter_10_, _ch.swisstopo.landeskarte-farbe_winter_100_, _ch.swisstopo.landeskarte-farbe_winter_1000_, _ch.swisstopo.landeskarte-farbe_winter_200_, _ch.swisstopo.landeskarte-farbe_winter_25_, _ch.swisstopo.landeskarte-farbe_winter_50_ and _ch.swisstopo.landeskarte-farbe_winter_500_ will be removed from service stac during 2027. They will be replaced by new swiss map raster collections such as the initially available _ch.swisstopo.swiss-map-raster25_ as part of a step by step reorganization of the swiss map raster product series of swisstopo.
 - the monthly global radiation data from meteoswiss available as file download [here](https://data.geo.admin.ch/ch.meteoschweiz.globalstrahlung-monatlich/) will be removed with the release of February 10th 2027. Please use the corresponding data from the ogd collection [ch.meteoschweiz.ogd-satellite-derived-grid](https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-satellite-derived-grid)
 
+## [2026-12-16] Breaking change: identify returns the most recent year of time-enabled layers by default
+
+With the release of February 10th 2027, the default behaviour of the [identify endpoint](/access-data/identify-features.md) changes for time-enabled layers, i.e. layers with data for several years, such as _ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill_ or _ch.astra.unfaelle-personenschaeden_alle_.
+
+- **Today:** a request without the `timeInstant` parameter returns the features of all years.
+- **From February 10th 2027:** a request without the `timeInstant` parameter returns only the features of the most recent year of each time-enabled layer (e.g. the municipal boundaries of the most recent year instead of all years since 1850).
+
+For example, identifying the municipal boundaries at a point in Puidoux:
+
+```bash
+curl "https://api3.geo.admin.ch/rest/services/ech/MapServer/identify?geometryType=esriGeometryPoint&geometry=2548945.5,1147956&sr=2056&tolerance=0&layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&returnGeometry=false"
+```
+
+- **Today:** 177 features, one for each year from 1850 to 2026.
+- **From February 10th 2027:** 1 feature, the municipal boundary of the most recent year (2026).
+
+To keep receiving the features of all years, add `timeInstant=all` to your requests. The value `all` is already accepted today and returns the same result as leaving `timeInstant` out, so you can adapt your requests now, ahead of the change. Requests with a year, e.g. `timeInstant=2020`, are not affected.
+
+```bash
+curl "https://api3.geo.admin.ch/rest/services/ech/MapServer/identify?geometryType=esriGeometryPoint&geometry=2548945.5,1147956&sr=2056&tolerance=0&layers=all:ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&returnGeometry=false&timeInstant=all"
+```
+
+Note that `timeInstant=all` can return large responses, especially with geometries (e.g. one municipal boundary polygon for every year since 1850 at a single point). Prefer the new default or a specific year where possible, and only use `all` if you need the whole time series.
+
+Additionally, each feature of a time-enabled layer will contain a `timeInstant` field with the applied filter: the year (e.g. `"timeInstant": 2026`) or `"all"`.
+
+Requests to layers that are not time-enabled are not affected.
+
+## [2026-11-25] Announcement concerning download of ch.bfe.ladestellen-elektromobilitaet
+
+- The current JSON download available via opendata.swiss and directly via data.geo.admin.ch will be removed by or shortly after the chsdi release of December 16th 2026 and replaced by the API endpoints available here at [Recharge-my-car.ch API](https://www.bfe.admin.ch/en/recharge-my-car-api). For further information please contact [ich-tanke-strom@bfe.admin.ch](mailto:ich-tanke-strom@bfe.admin.ch)
+
+## [2026-11-19] Announcement regarding GeoCover
+
+- as previously announced the layer _ch.swisstopo.geologie-geocover_ will be removed from chsdi services with the release of December 16th 2026. It's substituted by the following 6 layers of swisstopo's product [swissGEOCOVER2D](https://www.swisstopo.admin.ch/en/geological-model-2d-geocover), which are already available:
+  - _ch.swisstopo.geologie-swissgeocover2d_bedrock_
+  - _ch.swisstopo.geologie-swissgeocover2d_lines_
+  - _ch.swisstopo.geologie-swissgeocover2d_points_
+  - _ch.swisstopo.geologie-swissgeocover2d_surfaces_
+  - _ch.swisstopo.geologie-swissgeocover2d_tecto_lines_
+  - _ch.swisstopo.geologie-swissgeocover2d_unconsolidated_
+
 ## [2026-10-28] Announcements with data release 2026-10-28
 
 - the layers _ch.swisstopo.swisseo_s2-sr_v100_, _ch.swisstopo.swisseo_vhi_v100_ and _ch.swisstopo.swisseo_vhi_v100_vegetation_ will be removed from chsdi and stac services by the end of 2026 and replaced by the following second generation layers from the swisseo-series: _ch.swisstopo.swisseo_s2-sr_v200_, _ch.swisstopo.swisseo_vhi_v200_ and _ch.swisstopo.swisseo_vhi_v200_vegetation_

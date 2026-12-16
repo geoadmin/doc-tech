@@ -51,6 +51,7 @@ List of the current supported media types:
 | application/xml                                          | XML                                               | .xml              |
 | application/x.xml+zip                                    | Zipped XML                                        | .zip              |
 | application/vnd.mapbox-vector-tile                       | mbtiles                                           | .mbtiles          |
+| application/vnd.pmtiles                                  | PMTiles                                           | .pmtiles          |
 | text/plain                                               | Text                                              | .txt              |
 | text/x.plain+zip                                         | Zipped text                                       | .zip              |
 | application/x.dwg+zip                                    | Zipped DWG                                        | .zip              |

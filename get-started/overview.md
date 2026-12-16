@@ -18,6 +18,22 @@ Where available we link to more detailed specifications, for example to our [STA
 The access and use of the data or the services is free of charge, subject to the provisions on fair use, see our [Terms of Use](https://www.geo.admin.ch/en/general-terms-of-use-fsdi).
 :::
 
+## Fair Use
+
+Our services are shared by all users. Please follow these rules:
+
+- Use [`identify`](/access-data/identify-features), [`find`](/access-data/find-features) and [`search`](/access-data/search) for interactive use: one user, one map click or one query.
+- To download entire datasets or large numbers of features, do not send many small bounding-box queries to endpoints for single features, such as `identify`. We block clients that do this. Use the [STAC API](/download-data/stac-api/overview) instead.
+  The STAC collection ID can differ from the layer ID. The [layer legend](/explore-data/get-layer-legend) links to the download.
+- Send a `User-Agent` header with the name of your application and a contact (e-mail or URL).
+- If you get HTTP status `429`, wait and retry with [exponential backoff](/get-started/retry). If you get `403`, stop.
+- For a high number of requests, contact [webgis@swisstopo.ch](mailto:webgis@swisstopo.ch) before you start.
+
+### AI Agents
+
+AI agents can read the same rules in [llms.txt](/llms.txt).
+If you generate code with an AI agent, make sure that the code follows these rules.
+
 ## Available Layers
 
 To use our APIs you often must know a layer’s technical name, e.g., ch.bfs.gebaeude_wohnungs_register. We recommend the following three resources to look up these names:
