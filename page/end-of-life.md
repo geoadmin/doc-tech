@@ -1,11 +1,24 @@
 ---
-previewTitle: 'Breaking change: identify returns the most recent year of time-enabled layers by default'
+previewTitle: 'Announcements with data release 2026-12-16'
 previewContent: 'Detail information and updates about upcoming changes'
 ---
 
 # End-of-Life
 
 Announcements of changes in our systems and in our provided data sets, latest first.
+
+## [2026-12-16] Announcements with data release 2026-12-16
+
+- the layers _ch.swisstopo.swisseo_s2-sr_v100_, _ch.swisstopo.swisseo_vhi_v100_ and _ch.swisstopo.swisseo_vhi_v100_vegetation_ will be removed from chsdi and stac services with the release of February 10th 2027 and replaced by the following second generation layers from the swisseo-series: _ch.swisstopo.swisseo_s2-sr_v200_, _ch.swisstopo.swisseo_vhi_v200_ and _ch.swisstopo.swisseo_vhi_v200_vegetation_, which are now available on chsdi services.
+- the layer _ch.swisstopo.rapidmapping_ will be removed from service wms and data.geo.admin.ch with the release of February 10th 2027. It will be fully replaced by the stac data collection _ch.swisstopo.spezialbefliegungen_. For further information please consult [rapidmapping.admin.ch](https://www.swisstopo.admin.ch/en/service-rapid-mapping).
+- the .gdb.zip (file-geodatabase) and .shp.zip (shapefile) assets of the collections _ch.astra.mountainbikeland_, _ch.astra.skatingland_, _ch.astra.veloland_ and _ch.astra.wanderland_ have been removed from service stac as previously announced. Please use the new .gpkg (ogc geopackage) assets instead.
+- as previously announced the JSON download of _ch.bfe.ladestellen-elektromobilitaet_ available via opendata.swiss and directly via data.geo.admin.ch has been removed and replaced by the API endpoints available here at [Recharge-my-car.ch API](https://www.bfe.admin.ch/en/recharge-my-car-api). For further information please contact [ich-tanke-strom@bfe.admin.ch](mailto:ich-tanke-strom@bfe.admin.ch).
+- the layer _ch.bafu.alpweiden-herdenschutzhunde_ has been replaced by a new layer _ch.bafu.alpweiden-mit_herdenschutzhunden_ with this release. It's currently still available with it's data status frozen from spring 2026, but will be removed from chsdi services (especially also WMTS) with the release of February 10th 2027. The new layer _ch.bafu.alpweiden-mit_herdenschutzhunden_ is continuously updated automatically and therefore available via mapviewer, WMS, API and STAC, but not via WMTS.
+- as previously announced the layer _ch.swisstopo.geologie-geocover_ will be removed with a later release. It's being substituted by 6 new layers representing swisstopo's product [swissGEOCOVER2D](https://www.swisstopo.admin.ch/en/geological-model-2d-geocover). These new layers are now available (see releasenotes).
+- as previously announced the layer _ch.swisstopo.geologie-spezialkarten_schweiz_vector.metadata_ will be removed from chsdi services with a release in 2027.
+- the following attributes of the layer _ch.bafu.typisierung-fliessgewaesser_ will be removed from chsdi services with the release of February 10th 2027: ibchqregim, ibch_corr, quali_d and quali_f.
+- the data collections _ch.swisstopo.landeskarte-farbe_winter_10_, _ch.swisstopo.landeskarte-farbe_winter_100_, _ch.swisstopo.landeskarte-farbe_winter_1000_, _ch.swisstopo.landeskarte-farbe_winter_200_, _ch.swisstopo.landeskarte-farbe_winter_25_, _ch.swisstopo.landeskarte-farbe_winter_50_ and _ch.swisstopo.landeskarte-farbe_winter_500_ will be removed from service stac during 2027. They will be replaced by new swiss map raster collections such as the initially available _ch.swisstopo.swiss-map-raster25_ as part of a step by step reorganization of the swiss map raster product series of swisstopo.
+- the monthly global radiation data from meteoswiss available as file download [here](https://data.geo.admin.ch/ch.meteoschweiz.globalstrahlung-monatlich/) will be removed with the release of February 10th 2027. Please use the corresponding data from the ogd collection [ch.meteoschweiz.ogd-satellite-derived-grid](https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-satellite-derived-grid)
 
 ## [2026-12-16] Breaking change: identify returns the most recent year of time-enabled layers by default
 
@@ -52,7 +65,7 @@ Requests to layers that are not time-enabled are not affected.
 ## [2026-10-28] Announcements with data release 2026-10-28
 
 - the layers _ch.swisstopo.swisseo_s2-sr_v100_, _ch.swisstopo.swisseo_vhi_v100_ and _ch.swisstopo.swisseo_vhi_v100_vegetation_ will be removed from chsdi and stac services by the end of 2026 and replaced by the following second generation layers from the swisseo-series: _ch.swisstopo.swisseo_s2-sr_v200_, _ch.swisstopo.swisseo_vhi_v200_ and _ch.swisstopo.swisseo_vhi_v200_vegetation_
-- the layer _ch.swisstopo.rapidmapping_ will be removed from service wms and data.geo.admin.ch in Q1 2027. It will be fully replaced by the stac data collection _ch.swisstopo.spezialbefliegungen_. For further information please consult [rapidmapping.admin.ch](https://www.swisstopo.admin.ch/en/service-rapid-mapping)
+- the layer _ch.swisstopo.rapidmapping_ will be removed from service wms and data.geo.admin.ch with the release of February 10th 2027. It will be fully replaced by the stac data collection _ch.swisstopo.spezialbefliegungen_. For further information please consult [rapidmapping.admin.ch](https://www.swisstopo.admin.ch/en/service-rapid-mapping)
 - the .gdb.zip (file-geodatabase) and .shp.zip (shapefile) assets of the collections _ch.astra.mountainbikeland_, _ch.astra.skatingland_, _ch.astra.veloland_ and _ch.astra.wanderland_ will be removed soon from service stac. Please use the new .gpkg (ogc geopackage) assets instead
 - the following layers have been removed from chsdi services as previously announced:
   - _ch.bfe.energiestaedte-2000watt-areale_
