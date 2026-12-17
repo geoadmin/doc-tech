@@ -1,7 +1,7 @@
 ---
-type: 'info'
-previewTitle: 'All Systems Operational'
-previewContent: 'No ongoing incidents - all services are functioning as expected.'
+type: 'danger'
+previewTitle: 'Major incident'
+previewContent: 'We are experiencing a significant outage affecting our print service and the STAC API. All hands are on deck to diagnose and resolve the issue. The next update will be posted at 16:00 or as significant progress is made.'
 
 outline: [2, 3]
 ---
@@ -44,6 +44,12 @@ This page provides the latest status updates for all \*.geo.admin.ch web service
 **{{ $frontmatter.previewTitle }}**: {{ $frontmatter.previewContent }}
 
 ## Incident History
+
+### [2026-12-17] Print service unavailable and the STAC API performance degraded
+
+#### [2026-12-17 13:30] Issues reported and investigating
+
+We have received multiple reports concerning the print service is not responding and the STAC API being slowed down. We are investigating the issue.
 
 ### [2026-11-18] Search results of adresses in switzerland are not available
 
