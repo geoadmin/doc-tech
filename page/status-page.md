@@ -11,21 +11,21 @@ Templates:
 
 ✅ Normal status: Status info is at the bottom of the start page
 
-type: "info"
-previewTitle: "All Systems Operational"
-previewContent: "No ongoing incidents - all services are functioning as expected."
+type: 'info'
+previewTitle: 'All Systems Operational'
+previewContent: 'No ongoing incidents - all services are functioning as expected.'
 
 ⚠️ Minor incident: Status info as a yellow banner at the top of the start page
 
-type: "warning"
-previewTitle: "Minor incident"
-previewContent: "We are currently investigating degraded performance in [Service XY]. Some users may experience intermittent issues. Updates will be posted as more information becomes available."
+type: 'warning'
+previewTitle: 'Minor incident'
+previewContent: 'We are currently investigating degraded performance in [Service XY]. Some users may experience intermittent issues. Updates will be posted as more information becomes available.'
 
 🚨 Major incident: Status info as a red banner at the top of the start page
 
-type: "danger"
-previewTitle: "Major incident"
-previewContent: "We are experiencing a significant outage affecting [Service XY]. All hands are on deck to diagnose and resolve the issue. The next update will be posted at XX:XX or as significant progress is made."
+type: 'danger'
+previewTitle: 'Major incident'
+previewContent: 'We are experiencing a significant outage affecting [Service XY]. All hands are on deck to diagnose and resolve the issue. The next update will be posted at XX:XX or as significant progress is made.'
 --->
 
 # Status Page
