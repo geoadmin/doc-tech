@@ -1,7 +1,7 @@
 ---
-type: 'danger'
-previewTitle: 'Major incident'
-previewContent: 'We are experiencing a significant outage affecting our print service and the STAC API. All hands are on deck to diagnose and resolve the issue. The next update will be posted at 16:00 or as significant progress is made.'
+type: 'info'
+previewTitle: 'All Systems Operational'
+previewContent: 'No ongoing incidents - all services are functioning as expected.'
 
 outline: [2, 3]
 ---
@@ -46,6 +46,16 @@ This page provides the latest status updates for all \*.geo.admin.ch web service
 ## Incident History
 
 ### [2026-12-17] Print service unavailable and the STAC API performance degraded
+
+### [2026-12-17 15:30] STAC API performance restored
+
+Impact: From about 11:15, the STAC API (data.geo.admin.ch/api/stac/) responded very slowly. Many requests took 20 seconds or more and some timed out. Data uploads via the STAC API could fail or report conflicting upload states. The cleanup of expired items (e.g. forecast data) was delayed. Since about 14:35, the STAC API has been working normally again.
+
+Cause: A set of database queries stopped completing and kept running in the background. This blocked routine database maintenance and overloaded the database server. Why these queries did not complete is still being investigated.
+
+Solution: The hanging queries were terminated at around 14:30 and the delayed cleanup of expired items was completed at 15:16. We are evaluating safeguards such as query time limits and connection limits to prevent a recurrence.
+
+We apologize for the inconvenience caused and thank you for your understanding.
 
 #### [2026-12-17 13:30] Issues reported and investigating
 
