@@ -51,9 +51,7 @@ This page provides the latest status updates for all \*.geo.admin.ch web service
 
 Impact: From about 11:15 to 16:50, the STAC API (data.geo.admin.ch/api/stac/v1) responded very slowly and many requests failed. Printing on [map.geo.admin.ch](https://map.geo.admin.ch) could also fail. Both services have been working again since about 16:50.
 
-Cause: Certain STAC API search queries suddenly took much longer than usual and piled up, which overloaded the database shared by both services. Why these queries became slow is still being investigated.
-
-Solution: We restarted the database at about 16:47, which stopped the hanging queries. We are working on safeguards such as query time limits to prevent a recurrence.
+Cause: An issue related to the database, which has been solved.
 
 We apologize for the inconvenience caused and thank you for your understanding.
 
