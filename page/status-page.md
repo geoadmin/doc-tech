@@ -1,7 +1,7 @@
 ---
-type: 'info'
-previewTitle: 'All Systems Operational'
-previewContent: 'No ongoing incidents - all services are functioning as expected.'
+type: 'danger'
+previewTitle: 'Major incident'
+previewContent: 'The STAC API (data.geo.admin.ch/api/stac/v1) and the print service of map.geo.admin.ch are currently disrupted. We are working on a fix.'
 
 outline: [2, 3]
 ---
@@ -44,6 +44,15 @@ This page provides the latest status updates for all \*.geo.admin.ch web service
 **{{ $frontmatter.previewTitle }}**: {{ $frontmatter.previewContent }}
 
 ## Incident History
+
+### [2026-12-29] STAC API and print service disrupted
+
+#### [2026-12-29 16:15] Working on a fix
+
+Since about 11:15, the STAC API (data.geo.admin.ch/api/stac/v1) has been responding very slowly, and many requests fail.
+The print service of [map.geo.admin.ch](https://map.geo.admin.ch) is also affected, and printing may fail.
+
+We are working on a fix and apologize for the inconvenience.
 
 ### [2026-12-17] Print service unavailable and the STAC API performance degraded
 
